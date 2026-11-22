@@ -10,11 +10,8 @@
 name: Verify news pipeline
 
 on:
-  push:
-    branches: [main]
-  pull_request:
-  schedule:
-    - cron: "23 6 * * 1"   # weekly, Monday 06:23 UTC
+  # N-1 (2026-11-22): NEWS IS FROZEN (directive v2, 2026-09-12). Every schedule and push trigger is
+  # removed, not commented out, so pressing "Enable workflow" cannot restart this file on a clock.
   workflow_dispatch: {}
 
 jobs:

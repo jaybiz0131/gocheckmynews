@@ -10,10 +10,8 @@
 name: Breaking-news watcher
 
 on:
-  schedule:
-    # :17/:47 (odd minutes drift far less on GitHub's scheduler than :00/:30). The :47
-    # tick also catches the evening slot's 23:45 recovery deadline same-day.
-    - cron: "17,47 * * * *"
+  # N-1 (2026-11-22): NEWS IS FROZEN (directive v2, 2026-09-12). Every schedule and push trigger is
+  # removed, not commented out, so pressing "Enable workflow" cannot restart this file on a clock.
   workflow_dispatch: {}
 
 permissions:
