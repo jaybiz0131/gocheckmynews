@@ -14,31 +14,8 @@
 name: GoCheckMyNews daily brief
 
 on:
-  schedule:
-    # THREE-SLOT DAY (owner directive 2026-07-14, Eastern audience clock): the flagship
-    # cadence. Later slots prefer updating/extending the day over repeating it (editor
-    # prompt + deterministic dedup guard). Crons drift 1h later on Jack's clock when DST
-    # ends Nov 1.
-    # Odd minutes on purpose: GitHub's scheduler drifts worst on :00/:30 (observed slots
-    # firing 3-7 hours late). The watcher's slot-recovery re-fires any slot that still
-    # misses its deadline.
-    # Morning-first slots (owner directive 2026-07-21): content lands before the
-    # commute, refreshes late morning, wraps in the evening. Keep this list in sync
-    # with SLOT_DEADLINES in watcher.py, and keep each cron inside its edition's UTC
-    # window (wrap.py derives the edition from the hour: morning < 14:00 UTC,
-    # midday 14:00-20:00, evening 20:00-24:00).
-    - cron: "40 9 * * *"    # Morning Brief slot, 09:40 UTC = 5:40am Eastern
-    - cron: "38 15 * * *"   # Midday Update slot, 15:38 UTC = 11:38am Eastern
-    - cron: "38 23 * * *"   # Evening Wrap slot, 23:38 UTC = 7:38pm Eastern
-    # RETRY TICKS (2026-07-21: the midday slot drifted 4.7h and the whole afternoon
-    # went dark). Each retry is inside its slot's edition window and COST-NEUTRAL:
-    # the slot guard below stands the run down before any model call when the slot's
-    # edition already exists, so a retry only spends when the primary was skipped or
-    # failed. The evening slot has no retry (its window ends at midnight; the
-    # watcher's 23:48 recovery covers it).
-    - cron: "55 10 * * *"   # Morning retry
-    - cron: "10 17 * * *"   # Midday retry
-    - cron: "25 11 * * *"   # Second morning retry: the morning cycle must be live before 12:00 UTC
+  # N-1 (2026-11-22): NEWS IS FROZEN (directive v2, 2026-09-12). Every schedule and push trigger is
+  # removed, not commented out, so pressing "Enable workflow" cannot restart this file on a clock.
   # AN EXTERNAL TRIGGER NEEDS TO NAME THE SLOT (2026-09-04). GitHub's scheduler has been
   # delivering this workflow's crons 1.5 to 4 hours late every day this week, so the fix
   # is a trigger that does not depend on it. A dispatch carries no schedule, so without
